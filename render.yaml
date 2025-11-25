@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: horizonte-sorvete-acai
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run build && npm run db:push
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: horizonte-db
+          property: connectionString
+
+databases:
+  - name: horizonte-db
+    databaseName: horizonte_db
+    user: horizonte_user
+    plan: free
